@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Gate Link</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">One Gate Link</div>
+  <nav>
+    <a href="/" class="active">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3L12 3z"/></svg>
+      Beranda
+    </a>
+  </nav>
+</aside>
+
+<main>
+  <div class="top">
+    <div>
+      <h1>One Gate Link</h1>
+      <p class="sub">Akses seluruh tautan dan dokumen berdasarkan Branch Office Anda dalam satu pintu.</p>
+      <div class="bar"></div>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cari branch office..." autocomplete="off">
+    </label>
+  </div>
+
+  <h2 class="section">Pilih Branch Office <span id="count"></span></h2>
+  <div class="grid" id="grid"></div>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
