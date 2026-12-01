@@ -1,6 +1,7 @@
 import { CONFIG } from './config.js';
 
-export async function getBranches() {
+// Mengembalikan { items: [...branch office], forms: [...form] }
+export async function getData() {
   if (!CONFIG.API_URL) throw new Error('API_URL belum diisi. Buka src/config.js lalu tempel URL Web App Apps Script.');
   let res;
   try { res = await fetch(`${CONFIG.API_URL}?t=${Date.now()}`); }
@@ -9,5 +10,5 @@ export async function getBranches() {
   try { j = await res.json(); }
   catch { throw new Error('Respon server tidak valid. Pastikan Web App di-deploy dengan akses "Anyone".'); }
   if (!j.ok) throw new Error(j.error || 'Terjadi kesalahan');
-  return j.items;
+  return { items: j.items || [], forms: j.forms || [] };
 }

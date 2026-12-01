@@ -1,9 +1,12 @@
 /**
  * Backend One Gate Link
- * Sheet "Database": kolom A = Branch Office, kolom B = Link (data mulai baris 2)
+ * Sheet "Database" : A = Branch Office, B = Link  (baris 2 ke bawah)
+ * Sheet "Form"     : A = Form (judul),  B = Link  (baris 2 ke bawah)
  */
 const SHEET_ID = '1GZ5kA-NRMSSNBjIwxttHKfIbVb8Pp1-NRWtFxBhFfpE';
-const SHEET_NAME = 'Database';
+const DATABASE_SHEET = 'Database';
+const FORM_SHEET = 'Form';
+const FORM_GID = 1666233841;   // gid sheet Form (dipakai lebih dulu, nama sheet sebagai cadangan)
 
 function out_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -11,15 +14,25 @@ function out_(o) {
 
 function doGet() {
   try {
-    return out_({ ok: true, items: list_() });
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    return out_({
+      ok: true,
+      items: read_(ss.getSheetByName(DATABASE_SHEET), DATABASE_SHEET),
+      forms: read_(formSheet_(ss), FORM_SHEET)
+    });
   } catch (err) {
     return out_({ ok: false, error: String(err.message || err) });
   }
 }
 
-function list_() {
-  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME);
-  if (!sh) throw new Error('Sheet "' + SHEET_NAME + '" tidak ditemukan');
+function formSheet_(ss) {
+  const byGid = ss.getSheets().filter(function (s) { return s.getSheetId() === FORM_GID; })[0];
+  return byGid || ss.getSheetByName(FORM_SHEET);
+}
+
+// Membaca kolom A (nama) dan B (link) mulai baris 2
+function read_(sh, label) {
+  if (!sh) throw new Error('Sheet "' + label + '" tidak ditemukan');
   const last = sh.getLastRow();
   if (last < 2) return [];
 
